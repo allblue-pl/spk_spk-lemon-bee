@@ -440,7 +440,6 @@ export default class LBSystem {
                 if (subpanel.moduleFn === null)
                     continue;
 
-                console.log("Subpanels:", `${panel.alias}/${subpanel.alias}`);
                 this.#pager.page(`lb.subpanels.${panel.name}.${subpanel.name}`, 
                         `${panel.alias}/${subpanel.alias}`, 
                         (page, source, pageArgs) => {
