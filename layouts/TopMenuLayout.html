@@ -36,7 +36,7 @@
                         <$ _show="item.image">
                             <i class="$item.image"></i>&nbsp;
                         </$>
-                        $item.title
+                        $item.title<$ _show="item.notificationsCount">&nbsp;<span class="badge text-bg-danger">$item.notificationsCount</span></$>
                     </a>
                 </li>
             </ul>

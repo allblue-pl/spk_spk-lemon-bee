@@ -497,6 +497,19 @@ export default class LBSystem {
         this.#initialized = true;
     }
 
+    setActivePanel(panelName: string): void {
+        let panelIndex = this.#getPanelIndex(panelName);
+
+        this.body.lMenu.$fields.menuItems(panelIndex).activeClass = "active";
+    }
+
+    setPanelNotifications(panelName: string, notificationsCount: number): void {
+        let panelIndex = this.#getPanelIndex(panelName);
+
+        this.body.lMenu.$fields.menuItems(panelIndex).notificationsCount = 
+                notificationsCount;
+    }
+
     text(text: string): string {
         return this.#presets.textFn(text);
     }
@@ -561,6 +574,16 @@ export default class LBSystem {
         
             shortcut: subpanel.shortcut,
         }, presets_LBSubpanel) as LBSubpanel;
+    }
+
+    #getPanelIndex(panelName: string): number|never {
+        for (let i = 0; i < this.#panels.length; i++) {
+            if (panelName === this.#panels[i].name) {
+                return i;
+            }
+        }
+
+        throw new Error(`Cannot set active panel. Panel '${panelName}' doe not exist.`);
     }
 
     #setBodyModule(bodyModule: BodyModule): void {

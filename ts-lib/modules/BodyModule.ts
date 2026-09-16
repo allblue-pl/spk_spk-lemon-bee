@@ -94,12 +94,14 @@ export default class BodyModule extends spocky.Module {
                 continue;
 
             items.set(panelIndex, {
+                activeClass: "",
                 uri: panel.menu.uri === null ?
                         `${this.#lb.uris.base}${panel.alias}/` :
                         panel.menu.uri,
                 title: panel.title,
                 faIcon: panel.faIcon,
                 image: panel.image,
+                notificationsCount: null,
             });
         }
         l.$fields.menuItems = items;
