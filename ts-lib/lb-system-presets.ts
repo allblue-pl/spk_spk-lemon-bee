@@ -12,6 +12,7 @@ import UserInfoLayout from "../$layouts/UserInfoLayout.ts";
 import { presets_LBPanel, type LBPanelPreset as LBPanelPreset } from "./lb-panel-presets.ts";
 import type { LBActions } from "./lb-actions.ts";
 import type { MainFn } from "./ts-types.ts";
+import type { TS0OptionalRequiredObject } from "@allblue/ts0";
 
 export type LBLayouts = {
     Account?: new () => Layout,
@@ -24,17 +25,7 @@ export type LBLayouts = {
     TopMenu?: new () => Layout,
     UserInfo?: new () => Layout,
 }
-export type LBLayouts_Parsed = {
-    Account: new () => Layout,
-    Body: new () => Layout,
-    LogIn: new () => Layout,
-    LogIn_Form: new () => Layout,
-    Main: new () => Layout,
-    RemindPassword: new () => Layout,
-    ResetPassword: new () => Layout,
-    TopMenu: new () => Layout,
-    UserInfo: new () => Layout,
-}
+export type LBLayouts_Parsed = TS0OptionalRequiredObject<LBLayouts>;
 
 export type LBSystemPresets = {
     actions: LBActions,
@@ -72,25 +63,9 @@ export type LBSystemPresets = {
         hasRemindPassword?: boolean,
     },
 };
-export type LBSystemPresets_Parsed = LBSystemPresets & {
-    dev: {
-        login: string,
-        password: string,
-    },
-    setDefaultPageFn: (() => void)|null,
-    layouts: LBLayouts_Parsed,
-    shows: {
-        home: boolean,
-        userInfo: boolean,
-    },
+export type LBSystemPresets_Parsed = TS0OptionalRequiredObject<LBSystemPresets> & {
     uris: {
         account: string,
-        base: string,
-        package: string|null,
-    },
-    
-    settings: {
-        hasRemindPassword: boolean,
     },
 };
 export const presets_LBSystemPresets: TS0ValueType = ts0.TPreset({

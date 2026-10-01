@@ -20,7 +20,7 @@
         <div _elem="Menu" class="collapse navbar-collapse" 
                 id="collapsibleNavbar">
             <ul class="navbar-nav clearfix">
-                <li _show="lb.shows.home" class="nav-item">
+                <li _show="lb.shows.home" class="nav-item $HomeActiveClass">
                     <a _elem="menuItem_Home" class="nav-link" 
                             href="$lb.uris.base">
                         <i class="fa fa-home" aria-hidden="true"></i>&nbsp;$lb.text('Titles_Home')
@@ -36,7 +36,7 @@
                         <$ _show="item.image">
                             <i class="$item.image"></i>&nbsp;
                         </$>
-                        $item.title<$ _show="item.notificationsCount">&nbsp;<span class="badge text-bg-danger">$item.notificationsCount</span></$>
+                        $item.title<$ _show="item.notificationsCount">&nbsp;<span class="$item.notificationsClass">$item.notificationsCount</span></$>
                     </a>
                 </li>
             </ul>

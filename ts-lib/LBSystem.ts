@@ -193,6 +193,16 @@ export default class LBSystem {
         };
     }
 
+    getPanel(panelName: string): LBPanel {
+        let panels = this.getPanels();
+        for (let panel of panels) {
+            if (panel.name === panelName)
+                return panel;
+        }
+
+        throw new Error(`Panel '${panelName}' does not exist.`);
+    }
+
     getPanels(): Array<LBPanel> {
         let allowedPanels: Array<LBPanel> = [];
         for (let panel of this.#panels) {
@@ -498,14 +508,17 @@ export default class LBSystem {
     }
 
     setActivePanel(panelName: string): void {
-        let panelIndex = this.#getPanelIndex(panelName);
+        let panelIndex = this.#getPanelMenuIndex(panelName);
 
         this.body.lMenu.$fields.menuItems(panelIndex).activeClass = "active";
     }
 
-    setPanelNotifications(panelName: string, notificationsCount: number): void {
-        let panelIndex = this.#getPanelIndex(panelName);
+    setPanelNotifications(panelName: string, notificationsCount: number,
+            notificationsClass: string = "badge text-bg-primary"): void {
+        let panelIndex = this.#getPanelMenuIndex(panelName);
 
+        this.body.lMenu.$fields.menuItems(panelIndex).notificationsClass = 
+                notificationsClass;
         this.body.lMenu.$fields.menuItems(panelIndex).notificationsCount = 
                 notificationsCount;
     }
@@ -576,11 +589,11 @@ export default class LBSystem {
         }, presets_LBSubpanel) as LBSubpanel;
     }
 
-    #getPanelIndex(panelName: string): number|never {
-        for (let i = 0; i < this.#panels.length; i++) {
-            if (panelName === this.#panels[i].name) {
+    #getPanelMenuIndex(panelName: string): number|never {
+        let panels = this.getPanels();
+        for (let i = 0; i < panels.length; i++) {
+            if (panelName === panels[i].name)
                 return i;
-            }
         }
 
         throw new Error(`Cannot set active panel. Panel '${panelName}' doe not exist.`);

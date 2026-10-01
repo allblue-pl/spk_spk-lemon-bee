@@ -54,6 +54,8 @@ export default class BodyModule extends spocky.Module {
     #getMenuLayout(): Layout {
         let l = this.#lb.createLayout(this.#lb.layouts.TopMenu);
 
+        l.$fields.HomeActiveClass = this.#lb.pager.curr.name === "lb.main"
+                ?  "active" : "";
         l.$fields.hasBackButton = false;
 
         let panels = this.#lb.getPanels();
@@ -101,6 +103,7 @@ export default class BodyModule extends spocky.Module {
                 title: panel.title,
                 faIcon: panel.faIcon,
                 image: panel.image,
+                notificationsClass: "",
                 notificationsCount: null,
             });
         }
