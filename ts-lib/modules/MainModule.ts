@@ -1,4 +1,4 @@
-import spocky, { Module } from "spocky";
+import { Module } from "spocky";
 import type LBSystem from "../LBSystem.ts";
 import MainLayout from "../../$layouts/MainLayout.ts";
 import { ts0Assert } from "@allblue/ts0";
