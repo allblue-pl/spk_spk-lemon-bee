@@ -223,6 +223,16 @@ export default class LBSystem {
         return allowedPanels;
     }
 
+    hasPanel(panelName: string): boolean {
+        let panels = this.getPanels();
+        for (let panel of panels) {
+            if (panel.name === panelName)
+                return true;
+        }
+
+        return false;
+    }
+
     lock(): void {
         this.#locked = true;
     }
